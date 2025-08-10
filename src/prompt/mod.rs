@@ -1,0 +1,1 @@
+pub const default_prompt: &str = "Given I have the following labels: '{}' help me identify the most appropriate to assign to the following issue, only reply with comma delimited labelsonly e.g., 'Good, Enhancement': {}";

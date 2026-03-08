@@ -80,3 +80,47 @@ Contributions are welcome! Please feel free to submit a Pull Request.
 - Built with Rust for performance and safety
 - Uses the `octocrab` crate for GitHub API integration
 - AI integration through OpenAI's API
+
+## Docker
+
+### Quick Start
+
+```bash
+docker build -t labelynx .
+docker run \
+  -e GITHUB_TOKEN=your_token \
+  -e OPENAI_API_KEY=your_key \
+  labelynx --repository owner/repo
+```
+
+### Docker Compose
+
+For local development, use docker-compose:
+
+```bash
+export GITHUB_TOKEN=your_token
+export OPENAI_API_KEY=your_key
+export TARGET_REPOSITORY=owner/repo
+docker compose up --build
+```
+
+### Pre-built Images
+
+Pull the latest image from GitHub Container Registry:
+
+```bash
+docker pull ghcr.io/alexsjones/labelynx:latest
+docker run \
+  -e GITHUB_TOKEN=your_token \
+  -e OPENAI_API_KEY=your_key \
+  ghcr.io/alexsjones/labelynx:latest --repository owner/repo
+```
+
+### Dry Run Mode
+
+```bash
+docker run \
+  -e GITHUB_TOKEN=your_token \
+  -e OPENAI_API_KEY=your_key \
+  labelynx --repository owner/repo --dry-run
+```

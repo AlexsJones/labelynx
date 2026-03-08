@@ -1,0 +1,8 @@
+services:
+  labelynx:
+    build: .
+    environment:
+      - GITHUB_TOKEN=${GITHUB_TOKEN}
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - RUST_LOG=${RUST_LOG:-info}
+    command: ["--repository", "${TARGET_REPOSITORY:-owner/repo}"]
